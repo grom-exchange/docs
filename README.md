@@ -10,6 +10,7 @@
   <a href="https://grom.exchange"><b>Launch app</b></a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#swaps-and-cross-chain-routes">Swaps</a> ·
+  <a href="#bnb-smart-chain">BNB Smart Chain</a> ·
   <a href="#fees">Fees</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#official-links">Official links</a>
@@ -48,6 +49,31 @@ Every coin also has its own page, e.g. [grom.exchange/token/pepe](https://grom.e
 - A configured provider does not guarantee a route for every pair, network or amount. The in-app quote is the reference.
 
 Supported networks include Ethereum, BNB Chain, Base, Arbitrum, Optimism, Polygon, Avalanche, Linea, Solana, Robinhood Chain, HyperEVM, Monad, Plasma and X Layer. Availability per product can differ.
+
+## BNB Smart Chain
+
+GROM is live on **BNB Smart Chain (chain ID 56)** since July 2026. BSC swaps use the public BSC RPC and chain ID 56 in the app's network config.
+
+**GROM deploys no smart contracts of its own.** It is a non-custodial interface: when you swap on BSC, your wallet signs a transaction to the router of the third-party aggregator that won the quote. The GROM fee is collected by that aggregator as an integrator fee.
+
+### Third-party router contracts used on BSC
+
+These contracts belong to the aggregators, not to GROM. Addresses are taken from each provider's official documentation.
+
+| Provider (third-party) | Contract | BSC address |
+| --- | --- | --- |
+| LI.FI | LiFi Diamond | `0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE` |
+| KyberSwap | MetaAggregationRouterV2 | `0x6131B5fae19EA4f9D964eAc0408E4408b66337b5` |
+| Velora (ParaSwap) | Augustus v6.2 | `0x6a000f20005980200259b80c5102003040001068` |
+
+Squid routes on BSC use the target contract that Squid's API returns for each route. Always check the contract and amount shown in your wallet before you sign.
+
+| Network | Chain ID |
+| --- | --- |
+| BNB Smart Chain | 56 |
+| Ethereum | 1 |
+| Base | 8453 |
+| Arbitrum | 42161 |
 
 ## Fees
 
